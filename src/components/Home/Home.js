@@ -33,7 +33,7 @@ function Home() {
                 <strong className="main-name"> AKSHAY BALWANI</strong>
               </h1>
 
-              <div style={{ padding: 50, textAlign: "left" }}>
+              <div className="home-role-wrap">
                 <Type />
               </div>
             </Col>
