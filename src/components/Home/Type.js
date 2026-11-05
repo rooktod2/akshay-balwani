@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 const roles = [
   "Full Stack Software Engineer",
   "Backend Engineer — Node.js & PostgreSQL",
-  "React & React Native Developer",
+  "React & NextJS Developer",
   "Cloud & DevOps Engineer — AWS & CI/CD",
   "API & Integration Engineer",
 ];

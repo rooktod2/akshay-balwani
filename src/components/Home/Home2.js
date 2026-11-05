@@ -24,8 +24,7 @@ function Home2() {
             <p>
               My experience includes building{" "}
               <b className="purple">Node.js APIs</b>, PostgreSQL-backed systems,
-              React.js admin panels,
-              <b className="purple"> React Native</b> mobile apps,
+              React.js admin panels, mobile apps,
               <b className="purple"> AWS infrastructure</b>, CI/CD pipelines,
               authentication flows, payment integrations, notification systems,
               reporting dashboards, and production support for live products.
@@ -35,8 +34,8 @@ function Home2() {
 
             <p>
               I work mainly with JavaScript, TypeScript, Node.js, Express.js,
-              PostgreSQL, React.js, React Native, Next.js, AWS, GitLab CI/CD,
-              PM2, REST APIs, and secure backend architecture.
+              PostgreSQL, React.js, Next.js, AWS, GitLab CI/CD, PM2, REST APIs,
+              and secure backend architecture.
             </p>
 
             <br />

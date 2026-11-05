@@ -59,10 +59,10 @@ function Techstack() {
         <div className="tech-icons-text">React.js</div>
       </Col>
 
-      <Col xs={4} md={2} className="tech-icons">
+      {/* <Col xs={4} md={2} className="tech-icons">
         <img src={ReactIcon} alt="React Native" />
         <div className="tech-icons-text">React Native</div>
-      </Col>
+      </Col> */}
 
       <Col xs={4} md={2} className="tech-icons">
         <SiNextdotjs fontSize={"24px"} />
