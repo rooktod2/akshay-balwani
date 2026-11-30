@@ -1,3 +1,22 @@
-## Built With
+# Akshay Balwani — portfolio
 
-My personal portfolio, built on top of <a href="https://soumyajit.vercel.app/" target="_blank">soumyajit.tech</a> which features some of my projects/work as well as my resume and technical skills.<br/>
+Create React App site, deployed on Vercel.
+
+```bash
+npm install
+npm start      # local dev
+npm run build  # production build in /build
+```
+
+## Editing content
+
+All text lives in `src/data/profile.js` (headline, track record, SuperFi case study,
+experience, skills, education). Edit there; the pages read from it.
+
+- Resume PDF: `src/Assets/akshay_balwani.pdf`
+- Portrait: `src/Assets/akshay_avatar.jpg`
+- Social share image: `public/og-image.png` (1200×630)
+
+## Routes
+
+`/` home, `/work` (old `/projects` redirects here), `/about`, `/resume`.

@@ -1,109 +1,87 @@
 import React from "react";
-import { Container, Row, Col } from "react-bootstrap";
-import homeLogo from "../../Assets/home-main.svg";
-import Particle from "../Particle";
-import Home2 from "./Home2";
-import Type from "./Type";
-import Techstack from "../About/Techstack";
-import Github from "../About/Github";
+import { Link } from "react-router-dom";
+import { FiMapPin } from "react-icons/fi";
+import portrait from "../../Assets/akshay_avatar.jpg";
+import { profile } from "../../data/profile";
 import {
-  AiFillGithub,
-  AiOutlineTwitter,
-  AiFillInstagram,
-} from "react-icons/ai";
-import { FaLinkedinIn } from "react-icons/fa";
+  CaseStudy,
+  Contact,
+  Ledger,
+  PrimaryActions,
+  Section,
+  Skills,
+  Timeline,
+} from "../shared/Blocks";
 
 function Home() {
   return (
-    <section>
-      <Container fluid className="home-section" id="home">
-        <Particle />
-        <Container className="home-content">
-          <Row>
-            <Col md={7} className="home-header">
-              <h1 style={{ paddingBottom: 15 }} className="heading">
-                Hi There!{" "}
-                <span className="wave" role="img" aria-labelledby="wave">
-                  👋🏻
-                </span>
-              </h1>
-
-              <h1 className="heading-name">
-                I'M
-                <strong className="main-name"> AKSHAY BALWANI</strong>
-              </h1>
-
-              <div className="home-role-wrap">
-                <Type />
-              </div>
-            </Col>
-
-            <Col md={5} style={{ paddingBottom: 20 }}>
-              <img
-                src={homeLogo}
-                alt="home pic"
-                className="img-fluid"
-                style={{ maxHeight: "450px" }}
-              />
-            </Col>
-          </Row>
-        </Container>
-      </Container>
-      <Home2 />
-
-      <Container>
-        <Row style={{ paddingTop: "50px", paddingBottom: "80px" }}>
-          <Col md={12} className="home-about-social">
-            <h1>Find Me On</h1>
-            <p>
-              Feel free to <span className="purple">connect </span>with me
+    <main id="main">
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="wrap hero-grid">
+          <div className="hero-text">
+            <p className="hero-name">
+              {profile.name}, {profile.title.toLowerCase()}
             </p>
-            <ul className="home-about-social-links">
-              <li className="social-icons">
-                <a
-                  href="https://github.com/rooktod2"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="icon-colour  home-social-icons"
-                >
-                  <AiFillGithub />
-                </a>
-              </li>
-              <li className="social-icons">
-                <a
-                  href="https://x.com/balluiam"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="icon-colour  home-social-icons"
-                >
-                  <AiOutlineTwitter />
-                </a>
-              </li>
-              <li className="social-icons">
-                <a
-                  href="https://www.linkedin.com/in/balwaniakshay95/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="icon-colour  home-social-icons"
-                >
-                  <FaLinkedinIn />
-                </a>
-              </li>
-              <li className="social-icons">
-                <a
-                  href="https://www.instagram.com/akshay_balwani/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="icon-colour home-social-icons"
-                >
-                  <AiFillInstagram />
-                </a>
-              </li>
-            </ul>
-          </Col>
-        </Row>
-      </Container>
-    </section>
+            <h1 id="hero-title">{profile.headline}</h1>
+            <p className="hero-intro">{profile.intro}</p>
+            <PrimaryActions />
+            <p className="hero-status">
+              <span className="dot" aria-hidden="true" />
+              {profile.availability}
+            </p>
+          </div>
+          <figure className="hero-photo">
+            <img
+              src={portrait}
+              alt="Portrait of Akshay Balwani"
+              width="420"
+              height="420"
+            />
+            <figcaption>
+              <FiMapPin aria-hidden="true" /> {profile.location},{" "}
+              {profile.timezone}
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <Section
+        id="record"
+        title="Track record"
+        intro="The numbers behind the last two roles."
+        className="section-tight"
+      >
+        <Ledger />
+      </Section>
+
+      <Section
+        id="work"
+        title="Featured work"
+        intro="A fintech platform I built as the founding engineer, from the first commit to thousands of users."
+      >
+        <CaseStudy compact />
+      </Section>
+
+      <Section id="experience" title="Experience">
+        <Timeline />
+        <p className="after-note">
+          Education: MS in Electrical Engineering, Cleveland State University.{" "}
+          <Link className="text-link" to="/about">
+            More about me
+          </Link>
+        </p>
+      </Section>
+
+      <Section
+        id="skills"
+        title="What I work with"
+        intro="Strongest in backend systems, databases and the infrastructure that keeps them running."
+      >
+        <Skills />
+      </Section>
+
+      <Contact />
+    </main>
   );
 }
 

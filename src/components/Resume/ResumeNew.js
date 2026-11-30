@@ -1,55 +1,75 @@
-import React, { useState, useEffect } from "react";
-import { Container, Row } from "react-bootstrap";
-import Button from "react-bootstrap/Button";
-import Particle from "../Particle";
-import pdf from "../../Assets/../Assets/akshay_balwani.pdf";
-import { AiOutlineDownload } from "react-icons/ai";
+import React, { useEffect, useRef, useState } from "react";
+import { FiDownload, FiExternalLink } from "react-icons/fi";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/esm/Page/AnnotationLayer.css";
+import pdf from "../../Assets/akshay_balwani.pdf";
+
 pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.js`;
 
 function ResumeNew() {
-  const [width, setWidth] = useState(1200);
+  const frame = useRef(null);
+  const [width, setWidth] = useState(800);
+  const [pages, setPages] = useState(0);
 
+  // Fit the PDF to the column so it stays readable on phones.
   useEffect(() => {
-    setWidth(window.innerWidth);
+    const measure = () => {
+      if (frame.current) setWidth(Math.min(frame.current.clientWidth, 900));
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
   }, []);
 
   return (
-    <div>
-      <Container fluid className="resume-section">
-        <Particle />
-        <Row style={{ justifyContent: "center", position: "relative" }}>
-          <Button
-            variant="primary"
+    <main id="main" className="page">
+      <header className="page-head wrap">
+        <h1>Resume</h1>
+        <p>The same CV I send with applications.</p>
+        <div className="actions">
+          <a
+            className="btn btn-solid"
+            href={pdf}
+            download="Akshay-Balwani-CV.pdf"
+          >
+            <FiDownload aria-hidden="true" /> Download CV
+          </a>
+          <a
+            className="btn btn-ghost"
             href={pdf}
             target="_blank"
-            style={{ maxWidth: "250px" }}
+            rel="noreferrer"
           >
-            <AiOutlineDownload />
-            &nbsp;Download CV
-          </Button>
-        </Row>
+            <FiExternalLink aria-hidden="true" /> Open in a new tab
+          </a>
+        </div>
+      </header>
 
-        <Row className="resume">
-          <Document file={pdf} className="d-flex justify-content-center">
-            <Page pageNumber={1} scale={width > 786 ? 1.7 : 0.6} />
+      <div className="wrap">
+        <div className="resume-frame" ref={frame}>
+          <Document
+            file={pdf}
+            onLoadSuccess={({ numPages }) => setPages(numPages)}
+            loading={<p className="plain">Loading the CV…</p>}
+            error={
+              <p className="plain">
+                The preview didn't load. Use Download CV above to get the PDF.
+              </p>
+            }
+          >
+            {Array.from({ length: pages }, (_, i) => (
+              <Page
+                key={i}
+                pageNumber={i + 1}
+                width={width}
+                renderTextLayer={false}
+                className="resume-page"
+              />
+            ))}
           </Document>
-        </Row>
-
-        <Row style={{ justifyContent: "center", position: "relative" }}>
-          <Button
-            variant="primary"
-            href={pdf}
-            target="_blank"
-            style={{ maxWidth: "250px" }}
-          >
-            <AiOutlineDownload />
-            &nbsp;Download CV
-          </Button>
-        </Row>
-      </Container>
-    </div>
+        </div>
+      </div>
+    </main>
   );
 }
 
